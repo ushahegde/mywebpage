@@ -139,9 +139,9 @@ function showNumbers(x,restart)
         var qnNum = "n"+i; 
         var el = document.getElementById(qnNum);
         if(arr[i]>0)
-           el.innerHTML = arr[i];
+           el.textContent = arr[i];
         else{
-           el.innerHTML=" "
+           el.textContent=" "
            optionArray[index++]=x[i]
          }
       }
@@ -181,10 +181,10 @@ function showOptions()
 function showAsOption(index,value)
 {
     
-              console.log("value is"+value)
-        var btn = document.getElementById("ans"+index)
+              console.log("value is"+value);
+        var btn = document.getElementById("ans"+index);
         
-           btn.innerHTML = value
+           btn.textContent = value
            btn.style.display = "inline"
      
       
@@ -192,9 +192,12 @@ function showAsOption(index,value)
 /******************************************************/ 
 function startGame()
 {
-    clearOptions()
+    clearOptions();
+    //can we have cleararray call here?
     var x = generateNumbers();
     showNumbers(x,false);
+    var levelHeader = document.getElementById("level");
+    levelHeader.textContent="Number Puzzle - Level "+level;
     undobutton = document.getElementById("undo");
     undobutton.disabled = true;
 }
@@ -259,9 +262,9 @@ function submitAnswer()
     if(validAnswer)
     {
     	if(level==7){
-    		showDialog("Excellent!<br>You have completed the last level");
+    		showDialog("Excellent!\nYou have completed the last level");
     	}else{
-      showDialog("Wonderful!<br>Level "+level+ " Completed.");
+      showDialog("Wonderful!\nLevel "+level+ " Completed.");
       }
       
        if(maxshown>=0)
@@ -289,7 +292,7 @@ function clearOptions()
     {
          var m = "ans"+i
          var btn = document.getElementById(m)
-         btn.innerHTML = ""
+         btn.textContent = ""
          btn.style.display = "none"
     }
     index = 0
@@ -316,8 +319,8 @@ function drop(ev)
      var el = document.getElementById(data) 
      if(ev.target.innerHTML!=""  && ev.target.innerHTML!=" ")
        return
-     ev.target.innerHTML = el.innerHTML
-     el.innerHTML = " "
+     ev.target.textContent = el.textContent
+     el.textContent = " "
      el.style.display= "none"
      checkCompletion()
      stackNum = ev.target.innerHTML
@@ -362,9 +365,13 @@ function checkCompletion()
  	   
  	 msgel = document.getElementById("msg")
  	  
- 	 msg.innerHTML = message;
- 	 el.showModal();
- 	 
+ 	 msg.textContent = message;
+ 	
+ 	 el.addEventListener("close",(event)=>{
+ 	 	clearArray();
+ 	 	startGame();
+ 	 });
+ 	  el.showModal();
  	// gridel = document.getElementById("grid")
  	 //gridel.style.display = "none"
  }
@@ -392,19 +399,19 @@ function hideDialog()
     
  	a = undoStack.pop();
  	element = document.getElementById(a[1]);
- 	element.innerHTML = " ";
+ 	element.textContent = " ";
  	
  	
  
  	optionElement = document.getElementById(a[2])
- 	optionElement.innerHTML = a[0];
+ 	optionElement.textContent = a[0];
  	optionElement.style.display = "inline";
  	
  	
  	console.log("undo stack length is "+undoStack.length);
  	if(undoStack.length==0){
  		undobutton = document.getElementById("undo")
- 	   undobutton.disabled = true;
+ 	    undobutton.disabled = true;
  	}
  	
  	

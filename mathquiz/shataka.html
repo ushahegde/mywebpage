@@ -4,66 +4,100 @@
 <meta charset="utf-8" />
  <title>Shataka</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="shataka.css"> 
+<link rel="stylesheet" href="shataka2.css"> 
  
 <script type="text/javascript" src="shataka.js"></script> 
 </head>
 <body>
 
-<div class="heading"><span id="title">Shataka</span>
-<a href="../index.html">Home</a>
- <a href="./quiz.html">Maths quiz</a>
-</div>
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-name">Shataka</span>
+        <span class="brand-tagline">THE ART OF NUMBERS</span>
+    </div>
+
+    <nav class="navigation">
+        <a href="../index.html">Home</a>
+        <a href="./quiz.html">Maths quiz</a>
+    </nav>
+</header>
+<div class="main-container">
+ <section class="welcome">
+        <p class="eyebrow">THINK • DISCOVER • SOLVE</p>
+        <h1>Welcome to Shataka</h1>
+        <p>A little mathematical challenge to sharpen your mind.</p>
+    </section>
+
+    <section class="game-card">
+
+        <div class="game-heading">
+            <div>
+                <h2 id="level">Number Puzzle</h2>
+                <p>Arrange the numbers and complete the challenge.</p>
+            </div>
+            <span class="game-label">MATHS GAME</span>
+        </div>
+ <div class="game-layout">
+
+            <div class="game-controls">
+<!------
 <div id="grid">
- <div align="center" id = "buttonbar">
+ <div align="center" id = "buttonbar"> ----->
 
-<button id = "startbtn" onclick="startGame();" class="iconbutton" title="New Game"  >
-  <img src="play.png" width="30px" height="30px"></img>
-</button>
-<button onclick="restartGame();" class="iconbutton" title="Restart">
-<img src="restart.png" width="30px" height="30px"></img>
-</button>
-<button id="undo" class="iconbutton" disabled="true" title="Undo">
-<img src="undo.png" width="30px" height="30px" onclick="undo()"></img>
-</button>
-<button id="helpbtn" class="iconbutton" onclick="showHelp()" title="How to play">?</button>
-</div>
-<div id="gamearea">
+				<button id = "startbtn" onclick="startGame();" class="iconbutton" title="New Game"  >
+				   ▶
+				</button>
+				<button onclick="restartGame();" class="iconbutton" title="Restart">
+				↻
+				</button>
+				<button id="undo" class="iconbutton" onclick="undo()" disabled="true" title="Undo">
+				 ↶
+				</button>
+				<button id="helpbtn" class="iconbutton" onclick="showHelp()" title="How to play">?</button>
+        </div>
+        
+<div class="number-grid" id="gamearea">
 
-<div class="grid-container" align="center"    >
-  <button class="grid-item" id="n0" value=""   ondrop="drop(event)" ondragover="dragover(event)">
-<button class="grid-item" id="n1"   ondrop="drop(event)" ondragover="dragover(event)" >
-<button class="grid-item" id="n2"   ondrop="drop(event)"  ondragover="dragover(event)" >
-<button class="grid-item" id="n3"      ondrop="drop(event)" ondragover="dragover(event)">
-<button class="grid-item" id="n4"       ondrop="drop(event)" ondragover="dragover(event)" >
-<button class="grid-item" id="n5"     ondrop="drop(event)" ondragover="dragover(event)" >
-<button class="grid-item" id="n6"       ondrop="drop(event)" ondragover="dragover(event)">
-<button class="grid-item" id="n7"     ondrop="drop(event)" ondragover="dragover(event)" >
-<button class="grid-item" id="n8"        ondrop="drop(event)" ondragover="dragover(event)"> 
-  
-</div>
-<div class="answers" align="center">
-  <button id="ans1"  draggable="true" style="display:none;" class="ansbutton" ondragstart="drag(event)" ondragover="dragover(event)"> 0</button>
-  <button id="ans2" draggable="true" style="display:none;" class="ansbutton" ondragstart="drag(event)">0</button>
-  <button id="ans3" draggable="true" style="display:none;"   class="ansbutton" ondragstart="drag(event)">0</button>
- <button id="ans4" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
-<button id="ans5"  draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)"> 80</button>
-  <button id="ans6" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
-  <button id="ans7" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
- <button id="ans8" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
-<button id="ans9"  draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)"> 0</button>
-   
-</div>
+		 
+					  <button class="grid-item" id="n0" value=""   ondrop="drop(event)" ondragover="dragover(event)">
+					<button class="grid-item" id="n1"   ondrop="drop(event)" ondragover="dragover(event)" >
+					<button class="grid-item" id="n2"   ondrop="drop(event)"  ondragover="dragover(event)" >
+					<button class="grid-item" id="n3"      ondrop="drop(event)" ondragover="dragover(event)">
+					<button class="grid-item" id="n4"       ondrop="drop(event)" ondragover="dragover(event)" >
+					<button class="grid-item" id="n5"     ondrop="drop(event)" ondragover="dragover(event)" >
+					<button class="grid-item" id="n6"       ondrop="drop(event)" ondragover="dragover(event)">
+					<button class="grid-item" id="n7"     ondrop="drop(event)" ondragover="dragover(event)" >
+					<button class="grid-item" id="n8"        ondrop="drop(event)" ondragover="dragover(event)"> 
+		  
+		</div>
+		<div class="number-options"  >
+				  <button id="ans1"  draggable="true" style="display:none;" class="ansbutton" ondragstart="drag(event)" ondragover="dragover(event)"> 0</button>
+				  <button id="ans2" draggable="true" style="display:none;" class="ansbutton" ondragstart="drag(event)">0</button>
+				  <button id="ans3" draggable="true" style="display:none;"   class="ansbutton" ondragstart="drag(event)">0</button>
+				 <button id="ans4" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
+				<button id="ans5"  draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)"> 80</button>
+				  <button id="ans6" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
+				  <button id="ans7" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
+				 <button id="ans8" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
+				<button id="ans9"  draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)"> 0</button>
+				   
+		</div>
 </div> <!-- end of game area --->
-
+</div> <!----end of game layoute---->
+ 
+</section> <!----end of game card------>
  
  
- </div>
- <dialog id="dia">
+ </div><!---- end of main container---->
+  <footer class="page-footer">
+        <p>Shataka &nbsp; | &nbsp; Making mathematics enjoyable</p>
+    </footer>
+ <dialog id="dia" align="center">
 <div id="dialogscreen">
- <div align="right"> <button id="closebutton" onclick="hideDialog()"> X </button></div> 
-    <div id="msg">hello<div>
-     
+   
+    <div id="msg">hello</div>
+    <form method="dialog">
+  <button class="iconbutton"  > OK</button>   </form> 
 </div>
 </dialog>
 <script type="text/javascript">
