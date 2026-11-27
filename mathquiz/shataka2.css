@@ -8,12 +8,15 @@
     --primary-dark: #12565B;
     --accent: #39AAA5;
     --background: #F4F7F8;
+    
     --surface: #FFFFFF;
     --text: #263B40;
     --muted: #829296;
     --tile: #E8F5F4;
     --border: #E4ECEC;
-    --shadow: 0 12px 35px rgba(29, 72, 76, 0.08);
+    --shadow: 1 12px 35px rgba(29, 72, 76, 0.08);
+    --cell-color:#f4fdf1;
+    --selected-color:#ffbf00ß;
 }
 
 * {
@@ -160,7 +163,7 @@ body {
     align-items: center;
    /* justify-content: center;*/
     gap: 35px;
-    background: #F5FAFA;
+    background: #F9FAFA;
     border-radius: 14px;
     padding: 35px 20px;
 }
@@ -179,7 +182,7 @@ body {
     border: 1px solid var(--border);
     border-radius: 10px;
     background: white;
-    color: var(--primary);
+    color: black;
     font-size: 22px;
     cursor: pointer;
     box-shadow: 0 3px 8px rgba(0,0,0,0.04);
@@ -191,9 +194,8 @@ body {
     color: white;
     transform: translateY(-2px);
 }
-.iconbutton:disabled{
-  background-color: #f3f4f6;
-  color: #9ca3af;
+.iconbutton:disabled{ 
+  color: gray;
   border-color: #e5e7eb;
   cursor: not-allowed;
   pointer-events: none;
@@ -209,9 +211,9 @@ body {
 
 .number-grid {
     display: grid;
-    grid-template-columns: repeat(3, 72px);
-    grid-template-rows: repeat(3, 72px);
-    gap: 7px;
+    grid-template-columns: repeat(3, 120px);
+    grid-template-rows: repeat(3, 120px);
+    gap: 1px;
     padding: 12px;
     background: white;
     border-radius: 13px;
@@ -219,19 +221,32 @@ body {
 }
 
 .grid-item {
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 20px;
+    background: white; 
+    color:black;
+    border: 1px solid lightgray;
+    border-radius: 3px;
+    font-size: x-large;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
+    box-shadow:var(--shadow);
 }
-
+.grid-item:disabled{
+  border:2px solid lightgray;     
+  cursor: not-allowed;
+  background:var(--cell-color);
+  pointer-events: none;
+}
 .grid-item:hover {
-    background: var(--primary-dark);
+    background: #99aa99;
     transform: scale(1.04);
+}
+.grid-item:active{
+	background:var(--selected-color);
+}
+.selected-cell{
+	border:1px solid gray;
+	background:#ed9121;
 }
 /*
 .number-cell.empty {
@@ -252,14 +267,15 @@ body {
     min-width: 58px;
     height: 46px;
     padding: 0 12px;
-    border: none;
+    border: 1px solid lightgray;
     border-radius: 9px;
-    background: #DDEDEC;
+    background: var(--cell-color);
     color: var(--primary-dark);
     font-size: 18px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
+    margin:8px;
 }
 
 .ansbutton:hover {
@@ -286,8 +302,7 @@ body {
 
 #dialogscreen{ 
         text-align:center;
-    
-    background-color: #ebf5fb;
+     
     font-size:1.8em;
     display:flex;
     flex-direction:column;
@@ -301,6 +316,7 @@ body {
      padding:10px;
      margin:10px;
      font-size:xx-large;
+     white-space:pre-line;
      
  }   
 dialog { 
@@ -330,9 +346,12 @@ dialog {
     }
 
     .brand-name {
-        font-size: 25px;
+        font-size: large;
     }
 
+    .welcome{
+    	display:none;
+    }
     .navigation {
         gap: 18px;
     }
@@ -342,16 +361,19 @@ dialog {
     }
 
     .main-container {
-        margin: 32px auto;
+        margin: 10px auto;
         padding: 0 14px;
     }
 
     .game-card {
         padding: 18px 12px;
+        margin:8px;
+         
     }
 
     .game-heading {
         align-items: flex-start;
+        margin-bottom:10px;
     }
 
     .game-heading h2 {
@@ -362,7 +384,11 @@ dialog {
         font-size: 12px;
     }
 
+    #explain{
+    	display:none;
+    }
     .game-label {
+    	display:none;
         font-size: 8px;
         padding: 7px 9px;
     }
@@ -370,7 +396,7 @@ dialog {
     .game-layout {
         flex-direction: column;
         gap: 20px;
-        padding: 20px 10px;
+        padding: 5px 5px;
     }
 
     .game-controls {
@@ -379,19 +405,20 @@ dialog {
     }
 
     .number-grid {
-        grid-template-columns: repeat(3, min(19vw, 68px));
-        grid-template-rows: repeat(3, min(19vw, 68px));
-        gap: 6px;
-        padding: 9px;
+        grid-template-columns: repeat(3, min(26vw, 80px));
+        grid-template-rows: repeat(3, min(26vw, 80px));
+        gap: 3px;
+        padding: 3px;
+        
     }
 
     .grid-item {
-        font-size: 18px;
+        font-size: large;
+        box-shadow:var(--shadow); 
     }
 
-    .ansbutton {
-        min-width: 52px;
-        height: 43px;
-        font-size: 16px;
+    .ansbutton { 
+        font-size: large;
+        box-shadow:var(--shadow);
     }
 }

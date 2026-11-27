@@ -1,6 +1,7 @@
 index =0
 level=1;
 var x = [0,0,0,0,0,0,0,0,0]
+var selectedCell = null;
 function generateNumbers()
 {
  // var x = [0,0,0,0,0,0,0,0,0];
@@ -138,9 +139,12 @@ function showNumbers(x,restart)
      {
         var qnNum = "n"+i; 
         var el = document.getElementById(qnNum);
-        if(arr[i]>0)
+        if(arr[i]>0){
            el.textContent = arr[i];
+          el.disabled=true;
+           }
         else{
+        	el.disabled=false;
            el.textContent=" "
            optionArray[index++]=x[i]
          }
@@ -193,6 +197,7 @@ function showAsOption(index,value)
 function startGame()
 {
     clearOptions();
+    levelCompleted = false;
     //can we have cleararray call here?
     var x = generateNumbers();
     showNumbers(x,false);
@@ -211,7 +216,7 @@ function startGame()
 		 return false;
 	}
 /*************************************************************/
-function isValid()
+function isValid(cellid)
 {
      var answer=[0,0,0,0,0,0,0,0,0];
      for(i=0;i<9;i++)
@@ -231,7 +236,7 @@ function isValid()
           if(sum!=100){
           	
           	str="row";
-          	rowcol = row+1;
+          	rowcol = row+1; 
           	return [false,str,rowcol];
           }
               
@@ -262,26 +267,29 @@ function submitAnswer()
     if(validAnswer)
     {
     	if(level==7){
-    		showDialog("Excellent!\nYou have completed the last level");
+    		showDialog("Excellent! \n You have completed the last level");
     	}else{
-      showDialog("Wonderful!\nLevel "+level+ " Completed.");
-      }
+            showDialog("Wonderful! \n Level "+level+ " Completed.");
+        }
+        
       
        if(maxshown>=0)
          { maxshown--; 
          level++;}
         toClear = true;   
+        
+        levelCompleted = true;
     }
     else
     {
     	toClear = false;
     	var errorMessage="";
     	if(str==="row"){
-    		errorMessage = "Row "+rowcol+" does not add to 100";
+    		errorMessage = "Error"+"\n\n"+ " Sum of row "+rowcol+" is  not 100";
     	}else if(str==="column"){
-    		errorMessage = "Column "+rowcol+" does not add to 100";
+    		errorMessage = "Error"+"\n\n"+ "Sum of column "+rowcol+" does not add to 100";
     	}
-    	showDialog("Wrong solution.<br>"+errorMessage);
+    	showDialog(errorMessage);
     	 
     }
 }
@@ -352,7 +360,7 @@ function checkCompletion()
      {
         var elid = "n"+i;
         var element = document.getElementById(elid);
-        if(element.innerHTML==" ")
+        if(element.innerHTML.trim()=="")
             return
      }
      submitAnswer()
@@ -366,10 +374,10 @@ function checkCompletion()
  	 msgel = document.getElementById("msg")
  	  
  	 msg.textContent = message;
- 	
+ 	  
  	 el.addEventListener("close",(event)=>{
- 	 	clearArray();
- 	 	startGame();
+ 	 	closeGameEndDialog();
+ 	 	
  	 });
  	  el.showModal();
  	// gridel = document.getElementById("grid")
@@ -398,7 +406,7 @@ function hideDialog()
  //	console.log( stackNum)
     
  	a = undoStack.pop();
- 	element = document.getElementById(a[1]);
+ 	/*element = document.getElementById(a[1]);
  	element.textContent = " ";
  	
  	
@@ -409,6 +417,21 @@ function hideDialog()
  	
  	
  	console.log("undo stack length is "+undoStack.length);
+ 	if(undoStack.length==0){
+ 		undobutton = document.getElementById("undo")
+ 	    undobutton.disabled = true;
+ 	}*/
+ 	var number = a[0];
+ 	var fromId = a[1];
+ 	var toId = a[2];
+ 	
+ 	var fromElement = document.getElementById(fromId);
+ 	fromElement.textContent = number;
+ 	fromElement.style.display="inline";
+ 	
+ 	var toElement = document.getElementById(toId);
+ 	toElement.textContent="";
+ 	
  	if(undoStack.length==0){
  		undobutton = document.getElementById("undo")
  	    undobutton.disabled = true;
@@ -432,3 +455,117 @@ function hideDialog()
  	var mess="Drag and drop numbers into the grid so that sum of each row is 100 and sum of each column is 100. "
  	showDialog(mess);
  }
+ /*************/
+ function buttonSelected(a){
+ 	removeAllSelected();
+ 	selectedCell = a;
+ 	a.classList.add("selected-cell");
+ 	
+ }
+ /*************/
+ function setCellValue(a){
+ 	number = a.textContent;
+ 	if(selectedCell!=null){
+ 		toCellId = selectedCell.id;
+ 		selectedCell.textContent=number;
+ 		selectedCell.classList.remove("selected-cell");
+ 		
+ 		a.textContent=" ";
+ 		a.style.display="none";
+ 		  		checkCompletion();
+  		 stackNum =number;
+         stackPlace = a.id;
+         stackToPlace = toCellId;
+
+     var undoElement = [stackNum,stackPlace,stackToPlace];
+     undoStack.push(undoElement);
+        // ev.target.innerHTML = data
+    // document.getElementById(data).innerHTML = ""
+    undobutton = document.getElementById("undo");
+    undobutton.disabled = false;
+    selectedCell = null;
+ 	}
+ 	
+ }
+ /**********/
+ function closeGameEndDialog(){
+ 	if(levelCompleted){
+ 	    clearArray();
+ 	 	startGame();
+ 	 }else{
+ 	 	restartGame();
+ 	 }
+ }
+ /***************/
+ function showCellInred(cellId){
+ //	var cell = document.getElementById(cellId);
+ //	if(cell!=null){
+ 	   console.log("here in showCellInRed"+cellId);
+ 		cellId.style.color="red";
+ //	}
+ }
+ /************/
+ function removeAllSelected(){
+ 	var celllist = document.getElementsByClassName("grid-item");
+ 	var cells = Array.from(celllist);
+ 	cells.forEach( (cell) =>
+ 		{cell.classList.remove("selected-cell");});
+ 	
+ }
+ /**************
+ function isCellValid(cellId){
+ 	var cellValue=[];
+ 	 for(i=0;i<9;i++)
+     {
+        var elid = "n"+i;
+        var element = document.getElementById(elid);
+        var ans = element.innerHTML;
+        cellValue[i] = ans;
+     }
+ 	var id=cellId.substring(1,2);
+ 	console.log("id is"+id);
+ 	var row=0;
+ 	var col=0;
+ 	if(id==0||id==3||id==6)
+ 	  col=0;
+ 	else if(id==1||id==4||id==7)
+ 	   col=1;
+ 	else
+ 	   col=2;     
+ 	for(row = 0;row<3;row++)
+       {
+          var sum=0;
+             if(cellValue[(row*3)+col]==0)//incomplete row
+                return true;
+             sum = sum+cellValue[(row*3)+col];
+	 
+          if(sum!=100){
+          	
+           
+          	return false;
+          }
+              
+       }
+       **row check completed*
+       	if(id==0||id==1||id==2)
+ 	  row=0;
+ 	else if(id==3||id==4||id==5)
+ 	   row=1;
+ 	else
+ 	   row=2;  
+ for(col = 0;col<3;col++)
+       {
+          var sum=0;
+             if(cellValue[(row*3)+col]==0)//incomplete column
+                return true;
+             
+             sum = sum+cellValue[(row*3)+col];
+         // console.log("sum is "+sum);
+          if(sum!=100){
+          	 
+          	return false;
+          }
+
+       }
+ 	
+ }***/

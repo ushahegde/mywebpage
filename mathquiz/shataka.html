@@ -17,8 +17,7 @@
     </div>
 
     <nav class="navigation">
-        <a href="../index.html">Home</a>
-        <a href="./quiz.html">Maths quiz</a>
+        <a href="../index.html">Home</a> 
     </nav>
 </header>
 <div class="main-container">
@@ -33,7 +32,7 @@
         <div class="game-heading">
             <div>
                 <h2 id="level">Number Puzzle</h2>
-                <p>Arrange the numbers and complete the challenge.</p>
+                <p id="explain">Arrange the numbers and complete the challenge.</p>
             </div>
             <span class="game-label">MATHS GAME</span>
         </div>
@@ -59,27 +58,27 @@
 <div class="number-grid" id="gamearea">
 
 		 
-					  <button class="grid-item" id="n0" value=""   ondrop="drop(event)" ondragover="dragover(event)">
-					<button class="grid-item" id="n1"   ondrop="drop(event)" ondragover="dragover(event)" >
-					<button class="grid-item" id="n2"   ondrop="drop(event)"  ondragover="dragover(event)" >
-					<button class="grid-item" id="n3"      ondrop="drop(event)" ondragover="dragover(event)">
-					<button class="grid-item" id="n4"       ondrop="drop(event)" ondragover="dragover(event)" >
-					<button class="grid-item" id="n5"     ondrop="drop(event)" ondragover="dragover(event)" >
-					<button class="grid-item" id="n6"       ondrop="drop(event)" ondragover="dragover(event)">
-					<button class="grid-item" id="n7"     ondrop="drop(event)" ondragover="dragover(event)" >
-					<button class="grid-item" id="n8"        ondrop="drop(event)" ondragover="dragover(event)"> 
+					  <button class="grid-item" id="n0" value=""  onclick="buttonSelected(this)" ondrop="drop(event)" ondragover="dragover(event)">
+					<button class="grid-item" id="n1"   ondrop="drop(event)" ondragover="dragover(event)" onclick="buttonSelected(this)">
+					<button class="grid-item" id="n2"   ondrop="drop(event)"  ondragover="dragover(event)" onclick="buttonSelected(this)">
+					<button class="grid-item" id="n3"      ondrop="drop(event)" ondragover="dragover(event)" onclick="buttonSelected(this)">
+					<button class="grid-item" id="n4"       ondrop="drop(event)" ondragover="dragover(event)" onclick="buttonSelected(this)">
+					<button class="grid-item" id="n5"     ondrop="drop(event)" ondragover="dragover(event)" onclick="buttonSelected(this)" >
+					<button class="grid-item" id="n6"       ondrop="drop(event)" ondragover="dragover(event)" onclick="buttonSelected(this)">
+					<button class="grid-item" id="n7"     ondrop="drop(event)" ondragover="dragover(event)" onclick="buttonSelected(this)" >
+					<button class="grid-item" id="n8"        ondrop="drop(event)" ondragover="dragover(event)" onclick="buttonSelected(this)"> 
 		  
 		</div>
 		<div class="number-options"  >
-				  <button id="ans1"  draggable="true" style="display:none;" class="ansbutton" ondragstart="drag(event)" ondragover="dragover(event)"> 0</button>
-				  <button id="ans2" draggable="true" style="display:none;" class="ansbutton" ondragstart="drag(event)">0</button>
-				  <button id="ans3" draggable="true" style="display:none;"   class="ansbutton" ondragstart="drag(event)">0</button>
-				 <button id="ans4" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
-				<button id="ans5"  draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)"> 80</button>
-				  <button id="ans6" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
-				  <button id="ans7" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
-				 <button id="ans8" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)">0</button>
-				<button id="ans9"  draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)"> 0</button>
+				  <button id="ans1"  draggable="true" style="display:none;" class="ansbutton" ondragstart="drag(event)" onclick="setCellValue(this)" ondragover="dragover(event)"> 0</button>
+				  <button id="ans2" draggable="true" style="display:none;" class="ansbutton" ondragstart="drag(event)" onclick="setCellValue(this)">0</button>
+				  <button id="ans3" draggable="true" style="display:none;"   class="ansbutton" ondragstart="drag(event)" onclick="setCellValue(this)">0</button>
+				 <button id="ans4" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)" onclick="setCellValue(this)">0</button>
+				<button id="ans5"  draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)" onclick="setCellValue(this)"> 80</button>
+				  <button id="ans6" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)" onclick="setCellValue(this)">0</button>
+				  <button id="ans7" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)" onclick="setCellValue(this)">0</button>
+				 <button id="ans8" draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)" onclick="setCellValue(this)">0</button>
+				<button id="ans9"  draggable="true" class="ansbutton" style="display:none;" ondragstart="drag(event)" onclick="setCellValue(this)"> 0</button>
 				   
 		</div>
 </div> <!-- end of game area --->
@@ -96,8 +95,11 @@
 <div id="dialogscreen">
    
     <div id="msg">hello</div>
+    <div id="button-container">
+    </div>
     <form method="dialog">
-  <button class="iconbutton"  > OK</button>   </form> 
+    
+  <button id="okbutton" class="iconbutton"  > OK</button>   </form> 
 </div>
 </dialog>
 <script type="text/javascript">
