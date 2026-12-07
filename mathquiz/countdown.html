@@ -1,63 +1,91 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8" />
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="countdown.css" >
-<title>Target</title>
-<script type="text/javascript" src="count.js">
-
-</script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+<title>Target - Numbers game</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="target.css">
+<script src="target.js" defer></script>
 </head>
-<body> 
+<body>
 
-<h1 align="center" id="pagetitle">Target</h1>
-<div class="messagecontainer">
-<div class="messagecls" align="center" >
- <h3 id="message" ></h3>
- <button id="retrybutton" class="submitbtn" onclick="retry()">Retry</button>
- <button id="playagain"  class="submitbtn" onclick="newgame()">New target</button>
- </div>
+<div class="game">
 
- </div>
-<div class="main"  >
- 
-<div id="howto" align="center" >Generate the target number using all the given numbers.</div>
-<div align="center" id = "targetNum">Target : </div>
-<table align="center" ><tr>
-<td><button id="btn1" class="button-colored" onclick="operatorclicked(this)">  </button></td>
-<td><button id="btn2" class="button-colored" onclick="operatorclicked(this)">  </button></td>
-<td><button id="btn3" class="button-colored" onclick="operatorclicked(this)">  </button></td>
-</tr>
-<tr align="center">
-<td  ><button id="btn4" class="button-colored" onclick="operatorclicked(this)">  </button></td>
-<td  ><button id="btn5" class = "button-colored" onclick="operatorclicked(this)">  </button></td></tr></table>
+  <header>
+    <div class="brand">
+      <div class="logo">∑</div>
+      <div>
+        <h1>TARGET</h1>
+        <p>THE NUMBERS CHALLENGE</p>
+      </div>
+    </div>
+    <button class="new-game" data-action="new">↻ New Challenge</button>
+  </header>
+
+  <main class="card">
+
+    <section class="target-box">
+      <div class="target-label">Your Target Number</div>
+      <div class="target-number" id="target">?</div>
+      <div class="target-hint">Use all five numbers, each once. Can you reach it?</div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="section-title">🎲 Your Numbers</div>
+        <div class="section-note">Use each number once</div>
+      </div>
+      <div class="numbers" id="numbers"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="section-title">➕ Operations</div>
+      </div>
+      <div class="operators">
+        <button class="operator" data-op="+" aria-label="plus">+</button>
+        <button class="operator" data-op="-" aria-label="minus">−</button>
+        <button class="operator" data-op="*" aria-label="times">×</button>
+        <button class="operator" data-op="/" aria-label="divided by">÷</button>
+        <button class="operator" data-op="(" aria-label="open bracket">(</button>
+        <button class="operator" data-op=")" aria-label="close bracket">)</button>
+      </div>
+    </section>
+
+    <section>
+      <label class="solution-label" for="answer">✏️ Your Solution</label>
+      <input type="text" id="answer" class="solution" readonly inputmode="none"
+             placeholder="Tap numbers and operations..." autocomplete="off">
+      <div class="preview" id="progress" aria-live="polite"></div>
+
+      <div class="actions">
+        <button class="check" data-action="check">✓ Check Answer</button>
+        <button class="undo" data-action="undo">⌫ Undo</button>
+        <button class="clear" data-action="clear">Clear</button>
+      </div>
+    </section>
+
+  </main>
+
+  <p class="footer" id="stats"></p>
+  <p class="footer">Keyboard: 1–5 pick a tile · type + - x / ( ) · Backspace undo · Esc clear · Enter check</p>
 
 </div>
- 
-<div align="center" id="operators">
-<button id="plusbutton" class="button-colored" onclick="operatorclicked(this)">+</button>
-<button id="minusbutton" class="button-colored" onclick="operatorclicked(this)">-</button>
-<button id="starbutton" class="button-colored" onclick="operatorclicked(this)">*</button> 
-<button id="slashbutton" class="button-colored" onclick="operatorclicked(this)">/</button>
-<button id="openbr" class="button-colored" onclick="operatorclicked(this)">(</button>
-<button id="closebr" class="button-colored" onclick="operatorclicked(this)">)</button>
 
-</span>
-</div>
-<div class="solu">
- <input type="text" id="answer" autofocus placeholder="solution"></input><span id="progress"></span> </div>
+<dialog id="dlg" aria-labelledby="message">
+  <div class="dialogcontent">
+    <h3 id="message"></h3>
+    <p id="detail"></p>
+    <div class="dialog-actions">
+      <button id="retrybutton" class="submitbtn" data-action="retry">Try again</button>
+      <button id="solutionbutton" class="submitbtn" data-action="solution">Show a solution</button>
+      <button id="playagain" class="submitbtn" data-action="new">New game</button>
+    </div>
+  </div>
+</dialog>
 
-<div id="buttonbar">
-<button onclick="checkAnswer()" class="submitbtn">Submit</button>
-<button onclick="redo()" class="submitbtn">Clear</button>
- </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-
-
-</div>
-</div>
-<script  type="text/javascript">startQuiz()</script>
 </body>
 </html>
