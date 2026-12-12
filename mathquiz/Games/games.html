@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maths Games</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #141b34;
+      --panel: #1a2342;
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #e8ecf8;
+      --muted: #8e99bd;
+      --accent: #5b8cff;
+      --accent-2: #8a5bff;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(91, 140, 255, 0.18), transparent 60%),
+        radial-gradient(800px 500px at 100% 110%, rgba(138, 91, 255, 0.16), transparent 60%),
+        var(--bg);
+    }
+
+    /* ---------- Dashboard ---------- */
+    .dash { max-width: 980px; margin: 0 auto; padding: 48px 20px 32px; }
+    .hero { text-align: center; margin-bottom: 36px; }
+    .hero h1 { margin: 0; font-size: 2.4rem; font-weight: 800; letter-spacing: 0.4px; }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { margin: 10px 0 0; color: var(--muted); font-size: 1.05rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 22px;
+      color: inherit;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(91, 140, 255, 0.55);
+      box-shadow: 0 16px 40px rgba(91, 140, 255, 0.18);
+      outline: none;
+    }
+    .icon {
+      width: 54px; height: 54px;
+      display: grid; place-items: center;
+      font-size: 1.7rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(91, 140, 255, 0.25), rgba(138, 91, 255, 0.25));
+      border: 1px solid var(--line);
+    }
+    .card h2 { margin: 6px 0 0; font-size: 1.2rem; }
+    .tag {
+      align-self: flex-start;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; flex: 1; }
+    .play {
+      margin-top: 6px;
+      text-align: center;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 6px 18px rgba(91, 140, 255, 0.3);
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
+
+    /* ---------- Game viewer ---------- */
+    .viewer { display: none; flex-direction: column; height: 100vh; }
+    body.playing .dash { display: none; }
+    body.playing .viewer { display: flex; }
+    .viewer-bar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .viewer-bar h2 { margin: 0; font-size: 1.05rem; flex: 1; }
+    .bar-btn {
+      font: inherit; font-weight: 600; font-size: 0.9rem;
+      color: var(--text); text-decoration: none;
+      padding: 8px 14px;
+      background: #232e57;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+    .bar-btn:hover { background: #2c3969; }
+    #frame { flex: 1; width: 100%; border: 0; background: #fff; }
+
+    @media (max-width: 520px) {
+      .hero h1 { font-size: 1.9rem; }
+      .viewer-bar { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dash">
+    <header class="hero">
+      <h1>Maths <span>Games</span></h1>
+      <p>Pick a game and start playing.</p>
+    </header>
+    <main class="grid" id="grid"></main>
+    <footer>Select a game to play it right here.</footer>
+  </div>
+
+  <section class="viewer" id="viewer" aria-label="Game">
+    <div class="viewer-bar">
+      <a class="bar-btn" href="#home">← All games</a>
+      <h2 id="viewerTitle"></h2>
+      <a class="bar-btn" id="newTab" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+    </div>
+    <iframe id="frame" title="Game" src="about:blank"></iframe>
+  </section>
+
+  <script>
+     
+    const GAMES = [
+  { id: "shataka", title: "Shataka", tag: "Number grid",
+    desc: "Fill the grid with numbers so that it adds up to 100.",
+    url: "shataka.html",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="1em" height="1em"><rect width="48" height="48" rx="11" fill="#6c5ce7"/><rect x="8.0" y="8.0" width="9" height="9" rx="2" fill="#ffd84d"/><rect x="19.5" y="8.0" width="9" height="9" rx="2" fill="#fff"/><rect x="31.0" y="8.0" width="9" height="9" rx="2" fill="#fff"/><rect x="8.0" y="19.5" width="9" height="9" rx="2" fill="#fff"/><rect x="19.5" y="19.5" width="9" height="9" rx="2" fill="#ffd84d"/><rect x="31.0" y="19.5" width="9" height="9" rx="2" fill="#fff"/><rect x="8.0" y="31.0" width="9" height="9" rx="2" fill="#fff"/><rect x="19.5" y="31.0" width="9" height="9" rx="2" fill="#fff"/><rect x="31.0" y="31.0" width="9" height="9" rx="2" fill="#ffd84d"/></svg>` },
+  { id: "target", title: "Target", tag: "Numbers",
+    desc: "Use five numbers to reach the target number.",
+    url: "target.html",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="1em" height="1em"><rect width="48" height="48" rx="11" fill="#e5484d"/><g fill="none" stroke="#fff" stroke-width="3.5"><circle cx="22" cy="26" r="15"/><circle cx="22" cy="26" r="7.5"/></g><path d="M22 26L39 9M35 8v5h5" fill="none" stroke="#ffd84d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="26" r="3" fill="#ffd84d"/></svg>` },
+  { id: "tetris", title: "Tetris Sums", tag: "Arcade",
+    desc: "Falling blocks disappear when two touching blocks add up to 10.",
+    url: "tetrisMaths.html",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="1em" height="1em"><rect width="48" height="48" rx="11" fill="#0f8f7e"/><rect x="7" y="26" width="16" height="16" rx="3" fill="#fff"/><rect x="25" y="26" width="16" height="16" rx="3" fill="#ffd84d"/><rect x="25" y="9" width="16" height="13" rx="3" fill="#ff9d7a"/><path d="M29 4v2M37 4v2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g font-family="Arial" font-weight="bold" font-size="12" text-anchor="middle" fill="#14323c"><text x="15" y="38.5">7</text><text x="33" y="38.5">3</text><text x="33" y="20">5</text></g></svg>` },
+  { id: "mathquiz", title: "Maths Quiz", tag: "Quiz",
+    desc: "Ten quick questions against the clock. How high can you score?",
+    url: "quiznew.html",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="1em" height="1em"><rect width="48" height="48" rx="11" fill="#e8820c"/><path d="M20 7h8M24 7v6M35 13l3 3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="27" r="15" fill="#fff"/><path d="M24 19v8M20 23h8M20 32l8 6M28 32l-8 6" stroke="#b85f00" stroke-width="3" stroke-linecap="round"/></svg>` }
+];
+
+    const $ = (id) => document.getElementById(id);
+    const grid = $("grid"), frame = $("frame");
+
+    GAMES.forEach((g) => {
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = "#play=" + g.id;
+      a.innerHTML =
+        '<div class="icon">' + g.icon + '</div>' +
+        '<span class="tag">' + g.tag + '</span>' +
+        '<h2>' + g.title + '</h2>' +
+        '<p>' + g.desc + '</p>' +
+        '<div class="play">Play</div>';
+      grid.appendChild(a);
+    });
+
+    function openGame(id) {
+      const g = GAMES.find((x) => x.id === id);
+      if (!g) return closeGame();
+      $("viewerTitle").textContent = g.title;
+      $("newTab").href = g.url;
+      document.title = g.title + " · Maths Games";
+      frame.addEventListener("load", () => {
+        try { frame.contentWindow.focus(); } catch (e) {}
+      }, { once: true });
+      frame.src = g.url;
+      document.body.classList.add("playing");
+    }
+
+    function closeGame() {
+      frame.src = "about:blank";
+      document.title = "Maths Games";
+      document.body.classList.remove("playing");
+    }
+
+    function route() {
+      const m = location.hash.match(/^#play=(.+)$/);
+      m ? openGame(decodeURIComponent(m[1])) : closeGame();
+    }
+    window.addEventListener("hashchange", route);
+    route();
+  </script>
+</body>
+</html>

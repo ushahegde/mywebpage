@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris Sums</title>
+  <link rel="stylesheet" href="tetrissumsnew.css" />
+</head>
+<body>
+  <div id="game-container">
+    <header class="game-header">
+      <h1>Tetris <span>Sums</span></h1>
+      <p>Line up touching blocks that add up to 10 and watch them disappear.</p>
+    </header>
+
+    <main class="game-body">
+      <section class="board-wrap" aria-label="Game board">
+        <div id="tetris-grid"></div>
+      </section>
+
+      <aside id="controls">
+        <div class="panel">
+          <span class="panel-label">Scoreboard</span>
+          <div id="score">Score: 0</div>
+        </div>
+
+        <div class="panel">
+          <span class="panel-label">Game</span>
+          <div class="btn-row">
+            <button id="play" class="btn btn-primary" title="Start a new game">Play</button>
+            <button id="pause" class="btn" title="Pause or resume">Pause</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="panel-label">Controls</span>
+          <div class="dpad">
+            <button id="rotate" class="btn key" title="Rotate piece" aria-label="Rotate">⟳ Rotate</button>
+            <button id="left" class="btn key" title="Move left" aria-label="Move left">←</button>
+            <button id="down" class="btn key" title="Move down" aria-label="Move down">↓</button>
+            <button id="right" class="btn key" title="Move right" aria-label="Move right">→</button>
+          </div>
+        </div>
+
+        <div class="panel howto">
+          <span class="panel-label">How to play</span>
+          <ul>
+            <li>Guide the falling blocks into place.</li>
+            <li>Two touching blocks that add up to <strong>10</strong> are cleared.</li>
+            <li>Don't let the stack reach the top.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="TetrisSumsnew.js"></script>
+</body>
+</html>

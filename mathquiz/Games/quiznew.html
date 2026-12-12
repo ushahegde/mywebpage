@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maths Quiz</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #141b34;
+      --panel: #1a2342;
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #e8ecf8;
+      --muted: #8e99bd;
+      --accent: #5b8cff;
+      --accent-2: #8a5bff;
+      --good: #22c55e;
+      --bad: #ef4444;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(91, 140, 255, 0.18), transparent 60%),
+        radial-gradient(800px 500px at 100% 110%, rgba(138, 91, 255, 0.16), transparent 60%),
+        var(--bg);
+    }
+    .shell { width: 100%; max-width: 560px; }
+
+    .top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .top h1 { margin: 0; flex: 1; font-size: 1.5rem; font-weight: 800; }
+    .top h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .pill {
+      font-variant-numeric: tabular-nums; font-weight: 700;
+      padding: 8px 14px; border-radius: 999px;
+      background: var(--panel); border: 1px solid var(--line);
+    }
+    .pill.low { color: #fff; background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.6); }
+
+    .card {
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .bar { height: 8px; margin: 12px 0 26px; border-radius: 999px; background: var(--panel); overflow: hidden; }
+    #barFill {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.3s ease;
+    }
+    .question {
+      text-align: center;
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 26px;
+      font-variant-numeric: tabular-nums;
+    }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .opt {
+      display: flex; align-items: center; gap: 12px;
+      font: inherit; font-size: 1.25rem; font-weight: 700; color: var(--text);
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .opt:hover:not(:disabled) { background: #232e57; border-color: rgba(91, 140, 255, 0.5); }
+    .opt:active:not(:disabled) { transform: scale(0.98); }
+    .opt:disabled { cursor: default; }
+    .opt .key {
+      width: 28px; height: 28px; flex: none;
+      display: grid; place-items: center;
+      font-size: 0.8rem; color: var(--muted);
+      border: 1px solid var(--line); border-radius: 8px;
+    }
+    .opt .val { flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+    .opt.correct { background: rgba(34, 197, 94, 0.2); border-color: var(--good); }
+    .opt.wrong   { background: rgba(239, 68, 68, 0.2);  border-color: var(--bad); }
+    .feedback { min-height: 1.6em; margin-top: 18px; text-align: center; font-weight: 700; }
+    .feedback.good { color: var(--good); }
+    .feedback.bad { color: var(--bad); }
+
+    .btn {
+      font: inherit; font-weight: 600; color: var(--text);
+      padding: 10px 18px;
+      background: #232e57;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: #2c3969; }
+    .btn:focus-visible, .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(91, 140, 255, 0.35);
+    }
+    .quit { display: block; margin: 16px auto 0; }
+
+    dialog {
+      width: min(92vw, 380px);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+    dialog::backdrop { background: rgba(5, 8, 20, 0.7); backdrop-filter: blur(4px); }
+    dialog h2 { margin: 0 0 6px; font-size: 1.4rem; }
+    dialog p { margin: 6px 0; color: var(--muted); }
+    .big { font-size: 3rem; font-weight: 800; margin: 10px 0 4px; font-variant-numeric: tabular-nums; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+    .toast { min-height: 1.2em; font-size: 0.85rem; color: var(--good); margin-top: 12px; }
+
+    @media (max-width: 420px) { .options { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <h1>Maths <span>Quiz</span></h1>
+      <div id="timer" class="pill" aria-label="Time left">02:00</div>
+    </header>
+
+    <section class="card">
+      <div class="meta"><span id="qcount">Question 1 of 10</span><span id="scoreLive">Score 0</span></div>
+      <div class="bar"><div id="barFill"></div></div>
+      <div id="question" class="question">&nbsp;</div>
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </section>
+
+    <button id="quit" class="btn quit">Quit quiz</button>
+  </main>
+
+  <dialog id="result">
+    <h2 id="resultTitle">Quiz complete</h2>
+    <div class="big" id="resultScore">0 / 10</div>
+    <p id="resultMsg"></p>
+    <p>Thank you for playing.</p>
+    <div class="actions">
+      <button class="btn primary" id="again">Play again</button>
+      <button class="btn" id="share">Share</button>
+      <button class="btn" id="exit">Exit</button>
+    </div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </dialog>
+
+  <dialog id="confirm">
+    <h2>Quit the quiz?</h2>
+    <p>Your progress will be lost.</p>
+    <div class="actions">
+      <button class="btn primary" id="yes">Yes, quit</button>
+      <button class="btn" id="no">Keep playing</button>
+    </div>
+  </dialog>
+
+  <script>
+    // ---- Settings ----
+    const CFG = { questions: 10, seconds: 120, exitUrl: "games.html" };
+
+    const $ = (id) => document.getElementById(id);
+    const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+    const shuffle = (arr) => {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = rand(0, i);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    };
+
+    let idx, score, timeLeft, locked, timer, current;
+
+    function makeQuestion() {
+      const type = rand(0, 3);
+      let text, ans;
+      if (type === 0) {
+        const a = rand(11, 199), b = rand(11, 99);
+        text = a + " + " + b; ans = a + b;
+      } else if (type === 1) {
+        let a = rand(20, 199), b = rand(11, 99);
+        if (b > a) [a, b] = [b, a];
+        text = a + " − " + b; ans = a - b;
+      } else if (type === 2) {
+        const a = rand(3, 15), b = rand(3, 12);
+        text = a + " × " + b; ans = a * b;
+      } else {
+        const b = rand(3, 16), q = rand(3, 12);
+        text = (b * q) + " ÷ " + b; ans = q;
+      }
+      const options = [ans];
+      shuffle([1, -1, 2, -2, 10, -10, 5, -5, 3, -3]).forEach((o) => {
+        const v = ans + o;
+        if (options.length < 4 && v >= 0 && !options.includes(v)) options.push(v);
+      });
+      while (options.length < 4) {
+        const v = ans + rand(-15, 15);
+        if (v >= 0 && !options.includes(v)) options.push(v);
+      }
+      return { text: text + " = ?", ans, options: shuffle(options) };
+    }
+
+    const fmt = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+
+    function updateTimer() {
+      $("timer").textContent = fmt(timeLeft);
+      $("timer").classList.toggle("low", timeLeft <= 15);
+    }
+
+    function render() {
+      current = makeQuestion();
+      locked = false;
+      $("qcount").textContent = "Question " + (idx + 1) + " of " + CFG.questions;
+      $("scoreLive").textContent = "Score " + score;
+      $("barFill").style.width = (idx / CFG.questions * 100) + "%";
+      $("question").textContent = current.text;
+      $("feedback").textContent = "";
+      $("feedback").className = "feedback";
+      const box = $("options");
+      box.innerHTML = "";
+      current.options.forEach((v, i) => {
+        const b = document.createElement("button");
+        b.className = "opt";
+        b.innerHTML = '<span class="key">' + (i + 1) + '</span><span class="val">' + v + '</span>';
+        b.addEventListener("click", () => choose(i));
+        box.appendChild(b);
+      });
+    }
+
+    function choose(i) {
+      if (locked) return;
+      locked = true;
+      const btns = $("options").children;
+      const ok = current.options[i] === current.ans;
+      Array.from(btns).forEach((b) => (b.disabled = true));
+      btns[current.options.indexOf(current.ans)].classList.add("correct");
+      if (ok) {
+        score++;
+        $("feedback").textContent = "Correct!";
+        $("feedback").classList.add("good");
+      } else {
+        btns[i].classList.add("wrong");
+        $("feedback").textContent = "The answer is " + current.ans;
+        $("feedback").classList.add("bad");
+      }
+      $("scoreLive").textContent = "Score " + score;
+      setTimeout(next, 900);
+    }
+
+    function next() {
+      if (!timer) return;               // quiz already ended
+      idx++;
+      idx >= CFG.questions ? finish(false) : render();
+    }
+
+    function finish(timeUp) {
+      clearInterval(timer);
+      timer = null;
+      locked = true;
+      $("barFill").style.width = "100%";
+      const pct = score / CFG.questions;
+      $("resultTitle").textContent = timeUp ? "Time's up" : "Quiz complete";
+      $("resultScore").textContent = score + " / " + CFG.questions;
+      $("resultMsg").textContent =
+        pct >= 0.9 ? "Excellent work!" :
+        pct >= 0.7 ? "Great job!" :
+        pct >= 0.5 ? "Good effort. Keep practising!" : "Keep going. Practice makes perfect!";
+      $("toast").textContent = "";
+      if (!$("result").open) $("result").showModal();
+    }
+
+    function start() {
+      $("result").close();
+      $("confirm").close();
+      idx = 0; score = 0; timeLeft = CFG.seconds;
+      updateTimer();
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        if (timeLeft <= 0) finish(true);
+      }, 1000);
+      render();
+    }
+
+    function askQuit(e) {
+      if (e) e.preventDefault();
+      if (!timer) { location.href = CFG.exitUrl; return; }
+      $("confirm").showModal();
+    }
+
+    $("quit").addEventListener("click", askQuit);
+    $("yes").addEventListener("click", () => (location.href = CFG.exitUrl));
+    $("no").addEventListener("click", () => $("confirm").close());
+    $("again").addEventListener("click", start);
+    $("exit").addEventListener("click", () => (window.top.location.href = CFG.exitUrl));
+    $("share").addEventListener("click", async () => {
+      const msg = "I scored " + score + " out of " + CFG.questions + " on the Maths Quiz! " + location.href;
+      try {
+        if (navigator.share) { await navigator.share({ text: msg }); }
+        else { await navigator.clipboard.writeText(msg); $("toast").textContent = "Copied to clipboard"; }
+      } catch (e) { /* share cancelled */ }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (document.querySelector("dialog[open]")) return;
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= 4) choose(n - 1);
+    });
+
+    start();
+  </script>
+</body>
+</html>
