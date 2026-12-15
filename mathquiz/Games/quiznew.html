@@ -137,7 +137,7 @@
   <main class="shell">
     <header class="top">
       <h1>Maths <span>Quiz</span></h1>
-      <div id="timer" class="pill" aria-label="Time left">02:00</div>
+      <div id="timer" class="pill" aria-label="Time left">01:00</div>
     </header>
 
     <section class="card">
@@ -175,7 +175,7 @@
 
   <script>
     // ---- Settings ----
-    const CFG = { questions: 10, seconds: 120, exitUrl: "games.html" };
+    const CFG = { questions: 10, seconds: 60, exitUrl: "games.html" };
 
     const $ = (id) => document.getElementById(id);
     const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
@@ -190,7 +190,7 @@
     let idx, score, timeLeft, locked, timer, current;
 
     function makeQuestion() {
-      const type = rand(0, 3);
+      const type = rand(0, 6);
       let text, ans;
       if (type === 0) {
         const a = rand(11, 199), b = rand(11, 99);
@@ -202,19 +202,34 @@
       } else if (type === 2) {
         const a = rand(3, 15), b = rand(3, 12);
         text = a + " × " + b; ans = a * b;
-      } else {
+      } else if (type== 3){
         const b = rand(3, 16), q = rand(3, 12);
         text = (b * q) + " ÷ " + b; ans = q;
+      } else if(type==4){
+         const a = rand(3,20);
+         text = a +"<sup>"+2+"</sup>";
+         ans = a*a;
+      } else if(type==5){
+         const a = rand(2,10);
+         text = a +"<sup>"+3+"</sup>";
+         ans = a*a*a;
+      } else if(type==6){
+          const a = rand(4,25);
+          const b = a*a;
+          text = "&radic;"+b;
+          ans = a;
       }
-      const options = [ans];
+      const tenAway = (n) => (n >= 10 && rand(0, 1)) ? n - 10 : n + 10;
+
+     const options = [ans, tenAway(ans)];
       shuffle([1, -1, 2, -2, 10, -10, 5, -5, 3, -3]).forEach((o) => {
         const v = ans + o;
         if (options.length < 4 && v >= 0 && !options.includes(v)) options.push(v);
       });
-      while (options.length < 4) {
+    /*  while (options.length < 4) {
         const v = ans + rand(-15, 15);
         if (v >= 0 && !options.includes(v)) options.push(v);
-      }
+      }*/
       return { text: text + " = ?", ans, options: shuffle(options) };
     }
 
@@ -231,7 +246,7 @@
       $("qcount").textContent = "Question " + (idx + 1) + " of " + CFG.questions;
       $("scoreLive").textContent = "Score " + score;
       $("barFill").style.width = (idx / CFG.questions * 100) + "%";
-      $("question").textContent = current.text;
+      $("question").innerHTML = current.text;
       $("feedback").textContent = "";
       $("feedback").className = "feedback";
       const box = $("options");
@@ -239,7 +254,7 @@
       current.options.forEach((v, i) => {
         const b = document.createElement("button");
         b.className = "opt";
-        b.innerHTML = '<span class="key">' + (i + 1) + '</span><span class="val">' + v + '</span>';
+        b.innerHTML = '<span class="val">' + v + '</span>';
         b.addEventListener("click", () => choose(i));
         box.appendChild(b);
       });
@@ -303,12 +318,12 @@
 
     function askQuit(e) {
       if (e) e.preventDefault();
-      if (!timer) { location.href = CFG.exitUrl; return; }
+      if (!timer) { window.top.location.href = CFG.exitUrl; return; }
       $("confirm").showModal();
     }
 
     $("quit").addEventListener("click", askQuit);
-    $("yes").addEventListener("click", () => (location.href = CFG.exitUrl));
+    $("yes").addEventListener("click", () => (window.top.location.href = CFG.exitUrl));
     $("no").addEventListener("click", () => $("confirm").close());
     $("again").addEventListener("click", start);
     $("exit").addEventListener("click", () => (window.top.location.href = CFG.exitUrl));
