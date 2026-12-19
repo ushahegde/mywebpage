@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missing Number</title>
+  <link rel="stylesheet" href="missingnumber.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">?</div>
+        <div>
+          <h1>MISSING NUMBER</h1>
+          <p class="tagline">The pattern challenge</p>
+        </div>
+      </div>
+      <details class="menu">
+        <summary aria-label="Menu">&#9776; Menu</summary>
+        <nav>
+          <a href="../../index.html">Home</a>
+        </nav>
+      </details>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-label">Find the missing number</p>
+        <div class="scores">
+          <span class="pill">Score <b id="score">0 </b></span>
+          <span class="pill">Streak <b id="streak">0</b></span>
+        </div>
+        <p class="prompt">Spot the pattern. Which number is missing?</p>
+      </section>
+
+      <h2 class="section-title"> The Sequence</h2>
+      <div id="sequence" class="sequence"></div>
+
+      <h2 class="section-title">  Your Answer</h2>
+      <div id="options" class="options"></div>
+
+      <p id="feedback" class="feedback" role="status"></p>
+      <button id="next" class="next" hidden>Next &rarr;</button>
+    </main>
+  </div>
+
+  <script src="missingnumber.js"></script>
+</body>
+</html>

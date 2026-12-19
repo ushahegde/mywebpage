@@ -124,17 +124,10 @@
       <p>Pick a game and start playing.</p>
     </header>
     <main class="grid" id="grid"></main>
-    <footer>Select a game to play it right here.</footer>
+    <footer>Select a maths game to play it.</footer>
   </div>
 
-  <section class="viewer" id="viewer" aria-label="Game">
-    <div class="viewer-bar">
-      <a class="bar-btn" href="#home">← All games</a>
-      <h2 id="viewerTitle"></h2>
-      <a class="bar-btn" id="newTab" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
-    </div>
-    <iframe id="frame" title="Game" src="about:blank"></iframe>
-  </section>
+ 
 
   <script>
      
@@ -154,7 +147,11 @@
   { id: "mathquiz", title: "Maths Quiz", tag: "Quiz",
     desc: "Ten quick questions against the clock. How high can you score?",
     url: "quiznew.html",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="1em" height="1em"><rect width="48" height="48" rx="11" fill="#e8820c"/><path d="M20 7h8M24 7v6M35 13l3 3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="27" r="15" fill="#fff"/><path d="M24 19v8M20 23h8M20 32l8 6M28 32l-8 6" stroke="#b85f00" stroke-width="3" stroke-linecap="round"/></svg>` }
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="1em" height="1em"><rect width="48" height="48" rx="11" fill="#e8820c"/><path d="M20 7h8M24 7v6M35 13l3 3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="27" r="15" fill="#fff"/><path d="M24 19v8M20 23h8M20 32l8 6M28 32l-8 6" stroke="#b85f00" stroke-width="3" stroke-linecap="round"/></svg>` },
+      { id: "missingnumber", title: "Missing Number", tag: "Patterns",
+    desc: "Recognise the pattern and find the missing number in the sequence given.",
+    url: "missingnumber.html",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="1em" height="1em"><rect width="48" height="48" rx="11" fill="#2f9e44"/><rect x="4" y="15" width="12" height="18" rx="3" fill="#fff"/><rect x="18" y="15" width="12" height="18" rx="3" fill="#fff"/><rect x="32" y="15" width="12" height="18" rx="3" fill="#ffd84d"/><g font-family="Arial" font-weight="bold" font-size="12" text-anchor="middle" fill="#14323c"><text x="10" y="28">2</text><text x="24" y="28">4</text><text x="38" y="28">?</text></g></svg>` }
 ];
 
     const $ = (id) => document.getElementById(id);
@@ -163,7 +160,7 @@
     GAMES.forEach((g) => {
       const a = document.createElement("a");
       a.className = "card";
-      a.href = "#play=" + g.id;
+      a.href =  g.url;
       a.innerHTML =
         '<div class="icon">' + g.icon + '</div>' +
         '<span class="tag">' + g.tag + '</span>' +
@@ -173,7 +170,7 @@
       grid.appendChild(a);
     });
 
-    function openGame(id) {
+  /*  function openGame(id) {
       const g = GAMES.find((x) => x.id === id);
       if (!g) return closeGame();
       $("viewerTitle").textContent = g.title;
@@ -197,7 +194,7 @@
       m ? openGame(decodeURIComponent(m[1])) : closeGame();
     }
     window.addEventListener("hashchange", route);
-    route();
+    route();*/
   </script>
 </body>
 </html>
